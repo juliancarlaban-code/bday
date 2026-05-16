@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <style>
+        /* CSS Styling */
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #1a1a1a; /* Dark background for the screen */
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* 9:16 Mobile Ratio Container */
+        #app-container {
+            position: relative;
+            background-color: #9B0F22; /* Deep crimson red */
+            width: 100%;
+            max-height: 95vh;
+            aspect-ratio: 9 / 16; /* Forces the 9x16 portrait ratio */
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            overflow: hidden;
+            color: white;
+            text-align: center;
+        }
+
+        /* View Setup */
+        .view {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .view.active {
+            display: flex; /* Shown when active */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Typography */
+        h1, h2 {
+            font-family: 'Great Vibes', cursive;
+            font-weight: normal;
+        }
+
+        h1 { font-size: 3rem; margin-bottom: 10px; }
+        h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        p { font-size: 0.9rem; line-height: 1.5; }
+
+        /* Main Menu Buttons */
+        .menu-container {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .menu-item {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+
+        .menu-item:hover { transform: scale(1.1); }
+        .icon { font-size: 3.5rem; margin-bottom: 10px; }
+        .menu-label { font-size: 0.8rem; letter-spacing: 1px; }
+
+        /* Letter Styling */
+        .letter-paper {
+            background-color: #FFF5E1;
+            color: #333;
+            padding: 20px;
+            border-radius: 10px;
+            width: 85%;
+            height: 60%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            text-align: left;
+            overflow-y: auto;
+        }
+
+        /* Flowers Styling */
+        .flower-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            width: 90%;
+            margin-top: 20px;
+        }
+
+        .compliment-box {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* Cake / Music Styling */
+        .record-player {
+            font-size: 6rem;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .record-player:hover { transform: scale(1.05); }
+
+        iframe {
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            margin-top: 20px;
+            width: 90%;
+            aspect-ratio: 16/9;
+        }
+
+        /* Back Button */
+        .back-btn {
+            margin-top: auto;
+            margin-bottom: 20px;
+            background: transparent;
+            color: white;
+            border: 1px solid white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: background 0.3s, color 0.3s;
+        }
+        .back-btn:hover {
+            background: white;
+            color: #9B0F22;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app-container">
+        
+        <div id="home" class="view active">
+            <h1>These are for you</h1>
+            <div class="menu-container">
+                <button class="menu-item" onclick="navigateTo('message')">
+                    <div class="icon">💌</div>
+                    <span class="menu-label">Message</span>
+                </button>
+                <button class="menu-item" onclick="navigateTo('flower')">
+                    <div class="icon">💐</div>
+                    <span class="menu-label">Flower</span>
+                </button>
+                <button class="menu-item" onclick="navigateTo('cake')">
+                    <div class="icon">🍰</div>
+                    <span class="menu-label">Cake</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="message" class="view">
+            <h2>A special note...</h2>
+            <div class="letter-paper">
+                <p><strong>Happy Birthday!</strong></p>
+                <p>Happy 20th Birthday, my love. ❤️
+Today is all about celebrating you — your heart, your smile, your kindness, and the way you make everything feel lighter and more beautiful just by being in my life. I still can’t believe I get to love someone as beautiful and amazing as you.
+You’re finally turning 20, entering a new chapter of your life, and I hope this year brings you closer to all your dreams, goals, and the happiness you truly deserve. I know life won’t always be easy, but I hope you always remember that you never have to face anything alone. I’ll always be here for you — supporting you, listening to you, loving you through every high and low.
+Thank you for being my safe place, my favorite person, and the best part of my days. Thank you for the little things you do that mean so much more than you realize. You make me feel loved in ways words could never fully explain.
+I hope this birthday reminds you how special and deeply loved you are — not just today, but every single day. You deserve the kind of love that feels soft, genuine, patient, and forever, and I promise to keep giving that to you as long as I can.
+No matter how many birthdays pass, I’ll always be grateful that someone like you exists in my life. I can’t wait to create more memories with you, laugh with you, grow with you, and stay beside you through everything life brings.
+Enjoy your day, baby. Smile a lot, make wishes, eat your favorite food, and never forget how proud I am of the person you’re becoming.
+I love you endlessly. Happy 20th birthday again, my girl. 🎂💕</p>
+                <p>With love,<br>Julian</p>
+            </div>
+            <button class="back-btn" onclick="navigateTo('home')">Go Back</button>
+        </div>
+
+        <div id="flower" class="view">
+            <div class="icon" style="font-size: 5rem;">🌻</div>
+            <h2>Sunflower</h2>
+            <p>You are thoughtful and always consider others.</p>
+            
+            <div class="flower-grid">
+                <div class="compliment-box">You are loved in ways that truly matter.</div>
+                <div class="compliment-box">You are capable of achieving your goals.</div>
+                <div class="compliment-box">You are strong, even when things get difficult.</div>
+                <div class="compliment-box">You are unique, and that's your superpower.</div>
+            </div>
+            <button class="back-btn" onclick="navigateTo('home')">Go Back</button>
+        </div>
+
+        <div id="cake" class="view">
+            <h2>This song reminds me of you</h2>
+            
+            <iframe 
+                src="Frank Ocean - Godspeed_720p.mp4" 
+                title="YouTube video player" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allowfullscreen>
+            </iframe>
+
+            <button class="back-btn" style="margin-top: 30px;" onclick="navigateTo('home')">Go Back</button>
+        </div>
+
+    </div>
+
+    <script>
+        // Function to handle switching between screens
+        function navigateTo(targetViewId) {
+            // 1. Find all elements with the class 'view' and remove the 'active' class
+            const views = document.querySelectorAll('.view');
+            views.forEach(view => {
+                view.classList.remove('active');
+            });
+
+            // 2. Add the 'active' class only to the target view to display it
+            const targetView = document.getElementById(targetViewId);
+            if(targetView) {
+                targetView.classList.add('active');
+            }
+        }
+    </script>
+
+</body>
+</html>
